@@ -56,6 +56,11 @@ public class Swift6ClientCodegenTest {
     }
 
     @Test(enabled = true)
+    public void shouldNotBreakCorrectNameLowerCaseFirst() throws Exception {
+        Assert.assertEquals(swiftCodegen.toEnumVarName("entryName", null), "entryName");
+    }
+
+    @Test(enabled = true)
     public void testSingleWordAllCaps() throws Exception {
         Assert.assertEquals(swiftCodegen.toEnumVarName("VALUE", null), "value");
     }
